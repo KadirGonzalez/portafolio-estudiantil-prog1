@@ -1,0 +1,95 @@
+package src;
+
+/**
+ * Clase que representa a un estudiante y gestiona sus notas académicas.
+ *
+ * @author Kadir González 8-1044-1802 y Kenneth Lau 8-1047-1451
+ * @version 1.0
+ */
+public class Estudiante {
+
+    // -------------------------------------------------------------
+    // PASO 1 (BÁSICO): Atributos Privados
+    // -------------------------------------------------------------
+    private String nombre;
+    private double[] notas;
+
+    // -------------------------------------------------------------
+    // PASO 2 (BÁSICO/INTERMEDIO): Constructor y Encapsulamiento
+    // -------------------------------------------------------------
+
+    /**
+     * Constructor principal de la clase Estudiante.
+     *
+     * @param nombre Nombre completo del estudiante.
+     * @param notas Arreglo con las notas del semestre.
+     */
+    public Estudiante(String nombre, double[] notas) {
+        this.nombre = nombre;
+        setNotas(notas);
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public double[] getNotas() {
+        return notas;
+    }
+
+    /**
+     * Asigna las notas asegurando que estén en el rango válido [0.0 - 100.0].
+     *
+     * @param notas Arreglo de notas a validar.
+     */
+    public void setNotas(double[] notas) {
+        if (notas != null) {
+            this.notas = new double[notas.length];
+
+            for (int i = 0; i < notas.length; i++) {
+                if (notas[i] < 0.0 || notas[i] > 100.0) {
+                    this.notas[i] = 0.0;
+                } else {
+                    this.notas[i] = notas[i];
+                }
+            }
+        }
+    }
+
+    // -------------------------------------------------------------
+    // PASO 3 (AVANZADO): Lógica con Arreglos y Métodos
+    // -------------------------------------------------------------
+
+    /**
+     * Calcula y retorna el promedio numérico de las notas.
+     *
+     * @return Promedio final acumulado.
+     */
+    public double calcularPromedio() {
+
+        if (this.notas == null || this.notas.length == 0) {
+            return 0.0;
+        }
+
+        double suma = 0.0;
+
+        // Sumar todas las notas
+        for (double nota : this.notas) {
+            suma += nota;
+        }
+
+        // Retornar el promedio
+        return suma / this.notas.length;
+    }
+
+    /**
+     * Evalúa si el estudiante aprobó la asignatura en base oficial UTP (>= 71.0).
+     *
+     * @return true si aprobó, false en caso contrario.
+     */
+    public boolean estaAprobado() {
+
+        // Retorna true si el promedio es mayor o igual a 71.0
+        return calcularPromedio() >= 71.0;
+    }
+}
