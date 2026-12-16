@@ -1,0 +1,12 @@
+{
+  "integrante_a": {
+    "nombre": "Bryan Mark",
+    "github_user": "bmark019",
+    "rol": "Líder de Integración"
+  },
+  "integrante_b": {
+    "nombre": "Kadir González",
+    "github_user": "KadirGonzalez",
+    "rol": "Desarrollador Secundario"
+  }
+}
